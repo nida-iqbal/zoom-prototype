@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zoom Meeting – Usability Solution Prototype</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .screen {
+            display: none;
+            width: 420px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .active {
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .primary {
+            background-color: #0E72EC;
+            color: white;
+        }
+
+        .secondary {
+            background-color: #ddd;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Screen 1 -->
+<div class="screen active" id="screen1">
+    <h2>Your meeting has ended</h2>
+    <p>The meeting ended due to time limit.</p>
+    <button class="primary" onclick="goToScreen('screen2')">
+        Resume Meeting (Free)
+    </button>
+    <button class="secondary">
+        Upgrade to Pro
+    </button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="screen2">
+    <h2>Meeting Restarting...</h2>
+    <p>Please wait while the meeting is being resumed.</p>
+    <button class="primary" onclick="goToScreen('screen3')">
+        Continue
+    </button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="screen3">
+    <h2>Waiting Room</h2>
+    <p>Please wait, the host will let you in.</p>
+    <ul>
+        <li>Participant 1 – Waiting</li>
+        <li>Participant 2 – Waiting</li>
+        <li>Participant 3 – Waiting</li>
+    </ul>
+</div>
+
+<script>
+    function goToScreen(screenId) {
+        let screens = document.querySelectorAll('.screen');
+        screens.forEach(screen => screen.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
